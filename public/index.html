@@ -1,0 +1,353 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>QuickBook - Travel Reservation</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+  <header>
+    <div class="navbar">
+      <div class="logo">QuickBook</div>
+      <ul class="nav-menu">
+        <li onclick="location.href='#book'">Book</li>
+        <li onclick="location.href='#offers'">Offers</li>
+        <li onclick="location.href='#feedback'">Feedback</li>
+        <li><a href="CustomerService.html">Customer Service</a></li>
+        <li><a href="login.html">Login</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section class="booking-area" id="book">
+  <h2 style="font-family: 'Georgia', serif; font-style: italic;">Plan Your Trip</h2>
+      <div id="groupBookingContainer" style="max-width: 600px; margin: 0 auto 20px auto; text-align: center;">
+  <p>Planning a trip for more than 9 travellers?</p>
+  <a href="group-flight-booking.html" id="groupBookingLink">Create Group Booking</a>
+</div>
+
+
+  <div class="trip-line">
+    <div class="trip-group">
+      <strong>Trip Type:</strong>
+      <label>One Way <input type="radio" name="trip"></label>
+      <label>Round Trip <input type="radio" name="trip"></label>
+      <label>Multicity <input type="radio" name="trip"></label>
+    </div>
+
+    <div class="fare-group">
+      <strong>Special Fares:</strong>
+      <label>Student <input type="checkbox"></label>
+      <label>Senior Citizen <input type="checkbox"></label>
+      <label>Armed Forces <input type="checkbox"></label>
+    </div>
+  </div>
+</section>
+
+      <div class="trip-line transport-options">
+        <div class="transport-options">
+  <h3>Select Mode of Transport</h3>
+  <button onclick="showTravelDetails('train', event)">Train</button>
+  <button onclick="showTravelDetails('bus', event)">Bus</button>
+  <button onclick="showTravelDetails('flight', event)">Flight</button>
+  <button onclick="showTravelDetails('cab', event)">Cab</button>
+</div>
+  </div>
+
+<!-- Travel details: hidden initially -->
+<div id="travelDetailsSection" class="hidden">
+  <h3>Travel Details</h3>
+  <div class="select-group">
+    <label for="pickup">Pickup Location</label>
+    <select id="pickup" name="pickup">
+      <option value="">Select Pickup</option>
+      <option value="mumbai">Mumbai</option>
+      <option value="delhi">Delhi</option>
+      <option value="bangalore">Bangalore</option>
+      <option value="chennai">Chennai</option>
+    </select>
+  </div>
+
+  <div class="select-group">
+    <label for="drop">Drop Location</label>
+    <select id="drop" name="drop">
+      <option value="">Select Drop</option>
+      <option value="mumbai">Mumbai</option>
+      <option value="delhi">Delhi</option>
+      <option value="bangalore">Bangalore</option>
+      <option value="chennai">Chennai</option>
+    </select>
+  </div>
+</div>
+
+<div id="travellersSection" class="hidden">
+  <h3>Travellers</h3>
+
+  <div class="select-group">
+    <label for="adultSelect">Adults (12 yrs or above)</label>
+    <select id="adultSelect" name="adultSelect">
+      <option>0</option><option>1</option><option>2</option><option>3</option><option>4</option>
+      <option>5</option><option>6</option><option>7</option><option>8</option>
+    </select>
+  </div>
+
+  <div class="select-group">
+    <label for="childSelect">Children (2 - 12 yrs)</label>
+    <select id="childSelect" name="childSelect">
+      <option>0</option><option>1</option><option>2</option><option>3</option><option>4</option>
+      <option>5</option><option>6</option><option>7</option><option>8</option>
+    </select>
+  </div>
+
+  <div class="select-group">
+    <label for="infantSelect">Infants (0 - 2 yrs)</label>
+    <select id="infantSelect" name="infantSelect">
+      <option>0</option><option>1</option><option>2</option><option>3</option><option>4</option>
+    </select>
+  </div>
+
+  <h3>Class</h3>
+  <div class="select-group">
+    <select id="classSelect" name="classSelect">
+      <option value="economy">Economy</option>
+      <option value="premium">Premium Economy</option>
+      <option value="business">Business</option>
+    </select>
+  </div>
+</div>
+
+<div id="seatSection" class="hidden">
+  <h3>Select Your Seat</h3>
+  <div class="seat-map" id="seatMap"></div>
+</div>
+
+<button id="reserveBtn" class="hidden">Reserve Ticket</button>
+<div id="confirmationMessage"></div>
+    </section>
+
+    <section class="stay-section">
+  <h2>Places to Stay</h2>
+  <ul id="stayList">
+    <li style="background-image: url('https://digital.ihg.com/is/image/ihg/even-hotels-eugene-5405616297-4x3');" data-name="Hotel" data-price="2000">Hotel — ₹2,000</li>
+    <li style="background-image: url('https://wallpaperaccess.com/full/5089742.jpg');" data-name="House" data-price="1500">House — ₹1,500</li>
+    <li style="background-image: url('https://villascroatia.com/wp-content/uploads/2020/08/modern-luxury-villa-pool-medulin-croatia-15-1.jpg');" data-name="Villa" data-price="5000">Villa — ₹5,000</li>
+    <li style="background-image: url('https://www.ft.com/__origami/service/image/v2/images/raw/https://s3-eu-west-1.amazonaws.com/htsi-ez-prod/ez/images/2/7/8/6/426872-1-eng-GB/main_fcb22185-5940-42bc-ac83-75ee6cf94322.jpg?height=930&dpr=1&format=jpg&source=htsi');" data-name="Homestay" data-price="1200">Homestay — ₹1,200</li>
+  </ul>
+
+  <div id="stepContainer" class="reservation-container hidden">
+  <select id="locationSelect">
+    <option value="">Select a location</option>
+<option value="Goa">Goa</option>
+<option value="Shimla">Shimla</option>
+<option value="Manali">Manali</option>
+<option value="Rishikesh">Rishikesh</option>
+<option value="Kerala">Kerala</option>
+<option value="Udaipur">Udaipur</option>
+<option value="Jaipur">Jaipur</option>
+<option value="Agra">Agra</option>
+<option value="Darjeeling">Darjeeling</option>
+<option value="Mysore">Mysore</option>
+<option value="Leh">Leh</option>
+<option value="Andaman">Andaman</option>
+<option value="Coorg">Coorg</option>
+<option value="Ooty">Ooty</option>
+<option value="Mahabalipuram">Mahabalipuram</option>
+<option value="Jaisalmer">Jaisalmer</option>
+<option value="Chennai">Chennai</option>
+<option value="Varanasi">Varanasi</option>
+<option value="Khajuraho">Khajuraho</option>
+<option value="Haridwar">Haridwar</option>
+<option value="Kodaikanal">Kodaikanal</option>
+<option value="Shillong">Shillong</option>
+<option value="Gangtok">Gangtok</option>
+<option value="Nainital">Nainital</option>
+<option value="Alleppey">Alleppey</option>
+<option value="Pondicherry">Pondicherry</option>
+<option value="Pushkar">Pushkar</option>
+<option value="Rann of Kutch">Rann of Kutch</option>
+<option value="Tirupati">Tirupati</option>
+<option value="Sikkim">Sikkim</option>
+<option value="Bhubaneswar">Bhubaneswar</option>
+<option value="Hampi">Hampi</option>
+<option value="Madurai">Madurai</option>
+<option value="Ajmer">Ajmer</option>
+<option value="Khajjiar">Khajjiar</option>
+<option value="Mount Abu">Mount Abu</option>
+<option value="Zanskar">Zanskar</option>
+<option value="Tawang">Tawang</option>
+<option value="Wayanad">Wayanad</option>
+<option value="Lonavala">Lonavala</option>
+<option value="Mahabaleshwar">Mahabaleshwar</option>
+<option value="Kanha National Park">Kanha National Park</option>
+<option value="Jim Corbett">Jim Corbett</option>
+<option value="Kaziranga">Kaziranga</option>
+<option value="Sundarbans">Sundarbans</option>
+<option value="Rann of Kutch">Rann of Kutch</option>
+<option value="Dharamshala">Dharamshala</option>
+<option value="Chikmagalur">Chikmagalur</option>
+<option value="Khajuraho">Khajuraho</option>
+
+  </select>
+
+  <select id="roomTypeSelect" class="hidden">
+    <option value="">Select Room Type</option>
+  </select>
+
+  <button id="reserveStayBtn" disabled>Reserve</button>
+  <p id="reservationMessage"></p>
+</div>
+
+</section>
+
+
+
+    <section class="offers" id="offers">
+      <h2>Exclusive Offers</h2>
+      <ul>
+  <li>Early Bird Discounts - Up to 30% Off on Advance Bookings</li>
+  <li>Last-Minute Deals - Special Rates for Quick Trips</li>
+  <li>Seasonal Sales - Discounts During Festivals and Holidays</li>
+  <li>Coupon Codes & Promo Codes for Extra Savings</li>
+  <li>Bundle Deals - Flight + Hotel + Car Rental Combos</li>
+  <li>Loyalty Rewards & Points for Future Discounts</li>
+  <li>Student & Senior Citizen Discounts Available</li>
+</ul>
+
+    </section>
+
+    <section class="top-routes">
+      <h2>Top Flight Routes</h2>
+      <ul class="vertical-list">
+        <li>Mumbai → Delhi</li>
+        <li>Bangalore → Chennai</li>
+        <li>Hyderabad → Pune</li>
+        <li>Kolkata → Bhubaneswar</li>
+        <li>Ahmedabad → Surat</li>
+        <li>Chennai → Coimbatore</li>
+        <li>Delhi → Jaipur</li>
+        <li>Pune → Goa</li>
+        <li>Bangalore → Hyderabad</li>
+        <li>Lucknow → Varanasi</li>
+        <li>Chandigarh → Amritsar</li>
+        <li>Patna → Ranchi</li>
+        <li>Indore → Bhopal</li>
+      </ul>
+    </section>
+
+    <section class="collections">
+      <h2>Handpicked Collections</h2>
+      <ul class="vertical-list">
+        <li>Luxury Villas in Goa</li>
+        <li>Budget Hotels in Shimla</li>
+        <li>Adventure Treks</li>
+        <li>Beach Resorts in Kerala</li>
+        <li>Heritage Hotels in Rajasthan</li>
+        <li>Houseboats in Alleppey</li>
+        <li>Wildlife Safaris in Jim Corbett</li>
+        <li>Hilltop Cottages in Manali</li>
+        <li>Backpacking Hostels in Rishikesh</li>
+        <li>Skiing Trips in Gulmarg</li>
+        <li>Desert Camps in Jaisalmer</li>
+        <li>Tea Estate Stays in Munnar</li>
+        <li>Yoga Retreats in Rishikesh</li>
+      </ul>
+    </section>
+
+  <section class="attractions">
+  <h2>Famous Tourist Attractions</h2>
+  <ul>
+    <li style="background-image: url('https://assets.editorial.aetnd.com/uploads/2011/06/taj-mahal-gettyimages-463924915.jpg');">Taj Mahal</li>
+    <li style="background-image: url('https://wallpapercave.com/wp/wp3326964.jpg');">India Gate</li>
+    <li style="background-image: url('http://image3.mouthshut.com/images/imagesp/925752464s.jpg');">Charminar</li>
+    <li style="background-image: url('https://wallpaperaccess.com/full/4822006.jpg');">Golden Temple</li>
+    <li style="background-image: url('https://wallpapercave.com/wp/wp4109816.jpg');">Red Fort</li>
+    <li style="background-image: url('https://www.historyhit.com/app/uploads/fly-images/5153635/Hawa-Mahal-788x537.jpg');">Hawa Mahal</li>
+    <li style="background-image: url('https://tse2.mm.bing.net/th?id=OIP.tVq3va6ki7civWf0ZT3t9wHaDv&pid=Api&P=0&h=180');">Mysore Palace</li>
+    <li style="background-image: url('https://tse4.mm.bing.net/th?id=OIP.2aRCTXuKgIkJ31p4lnKDmgHaFj&pid=Api&P=0&h=180');">Victoria Memorial</li>
+    <li style="background-image: url('https://visitsou.com/wp-content/uploads/15-The-Statue-of-Unity-A-Tribute-to-Unity-and-Heritage.jpg');">Statue of Unity</li>
+    <li style="background-image: url('http://4.bp.blogspot.com/-OpqSAKhcdZ4/VhqjfoUSo1I/AAAAAAAAJ5M/TZy0hzbMAjE/s1600/Gatewayofindia.jpg');">Gateway of India</li>
+
+  </ul>
+</section>
+
+
+    <section class="why-us">
+      <h2>Why Book With Us?</h2>
+      <ul>
+         <li><strong>24x7 Support</strong> <span>— Always Available</span></li>
+  <li><strong>Lowest Price Guarantee</strong> <span>— Best Deals</span></li>
+  <li><strong>Easy Cancellations</strong> <span>— Hassle-Free</span></li>
+  <li><strong>Secure Payments</strong> <span>— Your Data Safe</span></li>
+  <li><strong>Instant Confirmation</strong> <span>— Book & Go</span></li>
+  <li><strong>Wide Network</strong> <span>— Multiple Airlines & Hotels</span></li>
+  <li><strong>Flexible Booking</strong> <span>— Change Dates Easily</span></li>
+  <li><strong>Customer Rewards</strong> <span>— Earn & Redeem Points</span></li>
+  <li><strong>Verified Reviews</strong> <span>— Trustworthy Feedback</span></li>
+  <li><strong>Exclusive Offers</strong> <span>— Only For You</span></li>
+      </ul>
+    </section>
+
+    <section class="user-review">
+  <h2>User Reviews</h2>
+  <blockquote>
+    <strong>Rajiv</strong> — <span>★★★★★</span><br>
+    <em>"Fast booking experience!"</em>
+  </blockquote>
+  <blockquote>
+    <strong>Anjali</strong> — <span>★★★★☆</span><br>
+    <em>"Support was helpful!"</em>
+  </blockquote>
+  <blockquote>
+    <strong>Sunil</strong> — <span>★★★★★</span><br>
+    <em>"Smooth and hassle-free flight bookings."</em>
+  </blockquote>
+  <blockquote>
+    <strong>Arjun</strong> — <span>★★★★★</span><br>
+    <em>"Best travel booking site I've used so far!"</em>
+  </blockquote>
+  <blockquote>
+    <strong>Priya</strong> — <span>★★★☆☆</span><br>
+    <em>"Good prices"</em>
+  </blockquote>
+  <blockquote>
+    <strong>Anita</strong> — <span>★★★★☆</span><br>
+    <em>"Great deals but customer support can improve."
+  </blockquote>
+  <blockquote>
+    <strong>Rohit</strong> — <span>★★★★★</span><br>
+    <em>"Excellent service and easy booking process."</em>
+</blockquote>
+<blockquote>
+    <strong>Sameer</strong> — <span>★★★★★</span><br>
+    <em>"Loved the variety of options and quick response."</em>
+</blockquote>
+<blockquote>
+    <strong>Neha</strong> — <span>★★★★☆</span><br>
+    <em>"Smooth payment experience, will book again."</em>
+</blockquote>
+</section>
+
+
+    <section class="feedback" id="feedback">
+  <h2>Leave Feedback</h2>
+  <textarea id="feedbackText" placeholder="Write your feedback..."></textarea><br>
+  <button id="submitFeedback">Submit Feedback</button>
+  <p id="feedbackMessage" class="feedbackMessage" style="display:none;">Thank you! Your feedback has been submitted.</p>
+</section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2025 QuickBook Travel Solutions</p>
+    <div>
+     <a href="#"><i class="fa-brands fa-facebook" style="width:24px;"></i></a>
+     <a href="#"><i class="fa-brands fa-twitter" style="width:24px;"></i></a>
+     <a href="#"><i class="fa-brands fa-instagram" style="width:24px;"></i></a>
+
+    </div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

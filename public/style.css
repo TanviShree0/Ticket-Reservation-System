@@ -1,0 +1,523 @@
+body {
+  background-color: #000;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+.navbar {
+  background-color: #222;
+  padding: 10px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #ccc;
+}
+.logo {
+  font-family: 'URW Chancery L', cursive;
+  font-size: 2.2rem;
+  font-weight: 800;
+  background: linear-gradient(to right, #3d9da7, #f8ff9ab7);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  text-shadow: 1px 1px 2px rgba(76, 221, 231, 0.1);
+  padding: 10px 20px;
+  border-radius: 8px;
+  transform: translateY(-3px);
+}
+.nav-menu {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+.nav-menu li {
+  cursor: pointer;
+}
+
+.nav-menu li a {
+  text-decoration: none;
+  color: #ccc;
+}
+
+.nav-menu li:hover {
+  text-decoration: underline;
+  transform: translateY(-5px);
+}
+
+.dropdown-content, .inner {
+  display: none;
+  position: absolute;
+  background-color: #333;
+}
+.dropdown:hover .dropdown-content,
+.sub-dropdown:hover .inner {
+  display: block;
+}
+
+main {
+  padding: 20px;
+}
+h2 {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 2rem;
+  text-align: center;
+}
+#groupBookingContainer {
+  max-width: 600px;
+  margin: 0 auto 20px auto;
+  text-align: center;
+  color: #fff;
+  font-family: Arial, sans-serif;
+}
+
+#groupBookingContainer p {
+  margin: 0 0 8px 0;
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+#groupBookingLink {
+  display: inline-block;
+  background-color: #444;
+  color: #fff;
+  text-decoration: none;
+  padding: 10px 18px;
+  border-radius: 6px;
+  font-weight: bold;
+  font-size: 1rem;
+  transition: background-color 0.3s ease;
+  cursor: pointer;
+}
+
+#groupBookingLink:hover {
+  background-color: #3d9da7;
+  box-shadow: 0 8px 20px rgba(148, 234, 255, 0.7);
+  transform: translateY(-5px);
+}
+
+#groupBookingLink:focus {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+.trip-line {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin-top: 30px;
+  font-size: 0.95rem;
+  flex-wrap: nowrap;
+}
+
+.trip-group,
+.fare-group {
+  display: flex;
+  align-items: center;
+  gap: 1px; 
+  flex-wrap: nowrap;
+  margin-bottom: 10px;
+}
+
+.trip-group strong,
+.fare-group strong {
+  margin-right: 10px; 
+  white-space: nowrap;
+}
+
+.trip-group label,
+.fare-group label {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px; 
+  margin-left: 10px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.trip-group label input[type="radio"],
+.fare-group label input[type="checkbox"] {
+  width: 14px;      /* smaller width */
+  height: 14px;     /* smaller height */
+  margin: 0;
+  transform-origin: center;
+  transform: scale(0.75);
+  margin: 0 2px 0 0; 
+}
+/* Travel Section Styling */
+#travelDetailsSection,
+#travellersSection,
+#seatSection {
+  max-width: 600px;
+  margin: 20px auto;
+  background-color: #111;
+  padding: 20px;
+  border-radius: 10px;
+  color: #fff;
+  font-family: Arial, sans-serif;
+}
+
+#travelDetailsSection h3,
+#travellersSection h3,
+#seatSection h3 {
+  font-size: 1.5rem;
+  margin-bottom: 15px;
+  text-align: center;
+  color: #fff;
+}
+
+.select-group {
+  margin-bottom: 15px;
+  text-align: left;
+}
+
+.select-group label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+  color: #ccc;
+}
+
+.select-group select {
+  width: 100%;
+  padding: 10px;
+  font-size: 1rem;
+  background-color: #222;
+  color: #fff;
+  border: 1px solid #555;
+  border-radius: 6px;
+}
+
+.select-group select:focus {
+  outline: none;
+  border-color: #888;
+  background-color: #333;
+}
+
+/* Transport Button Active Style */
+.transport-options button {
+  background-color: #444;
+  color: #fff;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 6px;
+  font-weight: bold;
+  font-size: 1rem;
+  transition: background-color 0.3s ease;
+  cursor: pointer;
+}
+
+.transport-options button:hover {
+  background-color: #3d9da7;
+  box-shadow: 0 8px 20px rgba(148, 234, 255, 0.7);
+  transform: translateY(-5px);
+}
+.transport-options button.active {
+  background-color: #7fe6f2; /* selected color */
+  color: #fff;
+}
+
+.hidden {
+  display: none;
+}
+
+.seat-map {
+  min-height: 100px;
+  /* Remove background and border-radius */
+  background-color: transparent;
+  border-radius: 0;
+  
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px; /* smaller gap for tighter layout */
+  padding: 0; /* remove padding */
+  color: #aaa;
+  text-align: center;
+}
+
+.seat {
+  background-color: #444;
+  color: #fff;
+  padding: 12px 10px;  /* increased vertical padding */
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  line-height: 1.2;
+  user-select: none;
+  min-height: 60px;    /* taller height */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s;
+}
+
+
+.seat:hover {
+  background-color: #3ec5a3;
+  box-shadow: 0 8px 20px rgba(148, 234, 255, 0.7);
+  transform: translateY(-5px);
+}
+
+.seat.selected {
+  background-color: #28a745;
+  color: #fff;
+}
+
+#reserveBtn {
+  display: none;
+  margin: 20px auto;
+  padding: 12px 24px;
+  font-size: 1.1rem;
+  background-color: #28a745;
+  border: none;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: center;
+}
+#reserveBtn:hover {
+  background-color: #218838;
+}
+#confirmationMessage {
+  text-align: center;
+  margin-top: 15px;
+  font-weight: bold;
+  font-size: 1.1rem;
+  color: lightgreen;
+}
+
+
+.transport-options,
+.offers ul,
+.stay-section ul,
+.top-routes ul,
+.collections ul,
+.attractions ul,
+.why-us ul {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+
+.stay-section ul li {
+  background-size: cover;
+  background-position: center;
+  color: #ffffff;
+  padding: 20px;
+  min-width: 200px;
+  height: 120px;
+  display: flex;
+  align-items: flex-end;
+  font-weight: bold;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.stay-section ul li.selected {
+  outline: 3px solid yellow;
+}
+#stayList li:hover {
+  box-shadow: 0 8px 20px rgba(247, 255, 173, 0.7);
+  transform: translateY(-5px);
+}
+
+.reservation-container {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.hidden {
+  display: none;
+}
+
+#reserveStayBtn {
+  padding: 10px 20px;
+  font-size: 1rem;
+  background-color: #007bff;
+  border: none;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+#reservationMessage {
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: lightgreen;
+  text-align: center;
+}
+
+input, select {
+  padding: 10px;
+  font-size: 1rem;
+  width: 250px;
+}
+
+.offers li {
+  background-size: cover;
+  background-position: center;
+  color: #fff;
+  padding: 20px;
+  min-width: 200px;
+  height: 120px;
+  display: flex;
+  align-items: flex-end;
+  font-weight: bold;
+  border-radius: 10px;
+}
+.offers li {
+  display: inline-block;
+  width: 100px;              /* narrow width */
+  height: 50px;             /* taller height */
+  margin: 10px;
+  padding: 10px;
+  background-color: #444;
+  font-size: 0.9rem;
+  color: #fff;
+  text-align: center;
+  border-radius: 8px;
+  vertical-align: top;
+}
+.offers li:hover{
+   background-color: #4fc3d0;
+  box-shadow: 0 8px 20px rgba(148, 234, 255, 0.7);
+  transform: translateY(-5px);
+}
+
+.top-routes ul {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  list-style: none;
+}
+.collections ul {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  list-style: none;
+}
+.attractions ul {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  padding: 0;
+  margin: 0;
+}
+
+.attractions ul li {
+  list-style: none;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: #fff;
+  font-weight: bold;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 250px;
+  height: 150px;
+  border-radius: 10px;
+  padding: 10px;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8);
+}
+.attractions ul li:hover{
+  box-shadow: 0 8px 20px rgba(247, 255, 173, 0.7);
+  transform: translateY(-5px);
+}
+
+.user-review blockquote {
+  border-left: 4px solid #888;
+  padding-left: 10px;
+  margin-bottom: 15px;
+  font-size: 1rem;
+}
+.user-review strong {
+  color: #fff;
+}
+.user-review span {
+  color: gold;
+}
+.user-review em {
+  display: block;
+  margin-top: 5px;
+  color: #ccc;
+}
+
+
+.feedback, .why-us, .user-review {
+  text-align: center;
+}
+
+.why-us ul {
+  flex-direction: row;
+  justify-content: center;
+  padding: 0;
+  margin: 0 auto;
+  list-style: none;
+}
+
+.why-us ul li {
+  padding: 10px 15px;
+  border: 1px solid #555;
+  border-radius: 8px;
+  background-color: #222;
+}
+
+.feedback textarea {
+  width: 80%;
+  height: 120px;
+  font-size: 1rem;
+  padding: 10px;
+  border-radius: 8px;
+  resize: vertical;
+  margin-bottom: 20px;
+}
+.feedback textarea:hover{
+  box-shadow: 0 8px 20px rgba(218, 255, 233, 0.7);
+  transform: translateY(-5px);
+}
+.feedback textarea:active{
+  box-shadow: 0 8px 20px rgba(218, 255, 233, 0.7);
+  transform: translateY(-5px);
+}
+.feedback button:hover{
+  background-color: #7da73d;
+  box-shadow: 0 8px 20px rgba(66, 232, 132, 0.7);
+  transform: translateY(-5px);
+}
+.feedbackMessage{
+display: none; 
+color: lightgreen; 
+font-weight: bold; 
+margin-top: 10px;
+}
+/* Footer */
+.footer {
+  background-color: #111;
+  text-align: center;
+  padding: 20px;
+  color: #888;
+}
+.footer a {
+  margin: 0 10px;
+  color: #888;
+  text-decoration: none;
+}
+.footer a:hover {
+  color: #fff;
+}

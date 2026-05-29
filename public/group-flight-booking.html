@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Group Flight Booking - QuickBook</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f4f8;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+    }
+    .container {
+      background: white;
+      max-width: 600px;
+      margin: 40px 20px;
+      padding: 30px 40px;
+      border-radius: 10px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+    }
+    h1 {
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+      color: #004aad;
+    }
+    p.description {
+      font-size: 1rem;
+      color: #333;
+      margin-bottom: 25px;
+      line-height: 1.4;
+    }
+    ul.benefits {
+      list-style-type: disc;
+      margin: 0 0 30px 20px;
+      padding: 0;
+      color: #444;
+    }
+    ul.benefits li {
+      margin-bottom: 10px;
+    }
+    form label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+      margin-top: 15px;
+      color: #222;
+    }
+    form input[type="email"],
+    form input[type="tel"],
+    form select,
+    form textarea,
+    form input[type="date"],
+    form input[type="number"] {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #ccc;
+      border-radius: 6px;
+      font-size: 1rem;
+      box-sizing: border-box;
+      transition: border-color 0.3s ease;
+    }
+    form input[type="email"]:focus,
+    form input[type="tel"]:focus,
+    form select:focus,
+    form textarea:focus,
+    form input[type="date"]:focus,
+    form input[type="number"]:focus {
+      outline: none;
+      border-color: #004aad;
+    }
+    form textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+    .phone-group {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .phone-group select {
+      max-width: 80px;
+      padding-left: 8px;
+    }
+    .trip-type {
+      margin-top: 10px;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+    .trip-type label {
+      font-weight: normal;
+    }
+    button.submit-btn {
+      background-color: #004aad;
+      color: white;
+      font-size: 1.1rem;
+      font-weight: 600;
+      border: none;
+      padding: 12px 0;
+      width: 100%;
+      margin-top: 30px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    button.submit-btn:hover {
+      background-color: #003380;
+    }
+    @media (max-width: 480px) {
+      .container {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Got flight group travel plans? We're here to help! 🤗 ✈</h1>
+    <p class="description">
+      Please fill in the details based on your travel preferences and a customer service representative will get in touch with you within 1 hour.
+    </p>
+
+    <h3>Why ixigo?</h3>
+    <ul class="benefits">
+      <li>Booking support for all airline carriers, at lowest possible fares. We will care only for your flights, for now ;)</li>
+      <li>24x7 customer service and support for all your queries and travel needs</li>
+      <li>More savings with the best deals and offers</li>
+    </ul>
+
+    <form id="groupFlightForm" action="#" method="POST">
+      <label for="email">Email Address</label>
+      <input type="email" id="email" name="email" placeholder="you@example.com" required />
+
+      <label for="phone">Phone</label>
+      <div class="phone-group">
+        <select id="countryCode" name="countryCode" aria-label="Country code">
+          <option value="+91" selected>+91</option>
+        </select>
+        <input type="tel" id="phone" name="phone" placeholder="1234567890" pattern="[0-9]{7,15}" required />
+      </div>
+
+      <label>Trip Type</label>
+      <div class="trip-type">
+        <label><input type="radio" name="tripType" value="oneway" checked /> One Way</label>
+        <label><input type="radio" name="tripType" value="roundtrip" /> Round Trip</label>
+      </div>
+
+      <label for="departureDate">Departure Date</label>
+      <input type="date" id="departureDate" name="departureDate" required />
+
+      <label for="returnDate" id="returnDateLabel" style="display:none;">Return Date</label>
+      <input type="date" id="returnDate" name="returnDate" style="display:none;" />
+
+      <label for="origin">Origin</label>
+      <select id="origin" name="origin" required>
+        <option value="" disabled selected>Select Origin City/Airport</option>
+        <option value="DEL">Delhi (DEL)</option>
+<option value="BOM">Mumbai (BOM)</option>
+<option value="BLR">Bangalore (BLR)</option>
+<option value="MAA">Chennai (MAA)</option>
+<option value="HYD">Hyderabad (HYD)</option>
+<option value="CCU">Kolkata (CCU)</option>
+<option value="PNQ">Pune (PNQ)</option>
+<option value="COK">Kochi (COK)</option>
+<option value="GOI">Goa (GOI)</option>
+<option value="AMD">Ahmedabad (AMD)</option>
+<option value="IXC">Chandigarh (IXC)</option>
+<option value="JAI">Jaipur (JAI)</option>
+<option value="LKO">Lucknow (LKO)</option>
+<option value="PAT">Patna (PAT)</option>
+<option value="TRV">Trivandrum (TRV)</option>
+<option value="BHO">Bhopal (BHO)</option>
+<option value="RPR">Raipur (RPR)</option>
+<option value="GAU">Guwahati (GAU)</option>
+<option value="VNS">Varanasi (VNS)</option>
+<option value="IDR">Indore (IDR)</option>
+
+        <!-- Add more options as needed -->
+      </select>
+
+      <label for="destination">Destination</label>
+      <select id="destination" name="destination" required>
+        <option value="DEL">Delhi (DEL)</option>
+<option value="BOM">Mumbai (BOM)</option>
+<option value="BLR">Bangalore (BLR)</option>
+<option value="MAA">Chennai (MAA)</option>
+<option value="HYD">Hyderabad (HYD)</option>
+<option value="CCU">Kolkata (CCU)</option>
+<option value="PNQ">Pune (PNQ)</option>
+<option value="COK">Kochi (COK)</option>
+<option value="GOI">Goa (GOI)</option>
+<option value="AMD">Ahmedabad (AMD)</option>
+<option value="IXC">Chandigarh (IXC)</option>
+<option value="JAI">Jaipur (JAI)</option>
+<option value="LKO">Lucknow (LKO)</option>
+<option value="PAT">Patna (PAT)</option>
+<option value="TRV">Trivandrum (TRV)</option>
+<option value="BHO">Bhopal (BHO)</option>
+<option value="RPR">Raipur (RPR)</option>
+<option value="GAU">Guwahati (GAU)</option>
+<option value="VNS">Varanasi (VNS)</option>
+<option value="IDR">Indore (IDR)</option>
+
+      </select>
+
+      <label for="passengers">Number of Passengers</label>
+      <input type="number" id="passengers" name="passengers" min="1" max="100" value="1" required />
+
+      <label for="preferences">Tell us if you have any specific travel preference (airline, preferred time, flight number, etc.)</label>
+      <textarea id="preferences" name="preferences" placeholder="E.g., Prefer morning flights, airline XYZ, etc."></textarea>
+
+      <button type="submit" class="submit-btn">Submit Group Booking Request</button>
+    </form>
+  </div>
+
+  <script>
+      // Show/hide Return Date based on trip type
+  const tripTypeRadios = document.querySelectorAll('input[name="tripType"]');
+  const returnDateInput = document.getElementById('returnDate');
+  const returnDateLabel = document.getElementById('returnDateLabel');
+
+  tripTypeRadios.forEach(radio => {
+    radio.addEventListener('change', () => {
+      if (radio.value === 'roundtrip' && radio.checked) {
+        returnDateInput.style.display = 'block';
+        returnDateLabel.style.display = 'block';
+        returnDateInput.required = true;
+      } else {
+        returnDateInput.style.display = 'none';
+        returnDateLabel.style.display = 'none';
+        returnDateInput.required = false;
+        returnDateInput.value = '';
+      }
+    });
+  });
+
+  // Form submission validation
+  document.getElementById('groupFlightForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const origin = document.getElementById('origin').value;
+    const destination = document.getElementById('destination').value;
+
+    if (origin === destination) {
+      alert('Origin and Destination cannot be the same. Please choose different locations.');
+      return;
+    }
+
+    alert('Thank you for your group booking request! Our team will contact you shortly.');
+    this.reset();
+  });
+  </script>
+</body>
+</html>

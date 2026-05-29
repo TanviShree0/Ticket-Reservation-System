@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sign Up - QuickBook</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #272828aa, #a3a8aea0);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: #fff;
+    }
+
+    .container {
+  background: rgb(0, 0, 0);
+  padding: 25px 30px;
+  border-radius: 10px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.5);
+  max-width: 500px; /* Increased from 340px */
+  width: 100%;
+}
+
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 1.5rem;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+    }
+
+    label {
+      margin: 8px 0 4px;
+      font-weight: bold;
+      font-size: 0.95rem;
+    }
+
+    input {
+      padding: 8px;
+      font-size: 0.95rem;
+      border: none;
+      border-radius: 5px;
+      margin-bottom: 10px;
+    }
+
+    .password-wrapper {
+      position: relative;
+    }
+
+    .password-wrapper input {
+        padding-right: 140px;
+    }
+
+
+    .toggle-password {
+      position: absolute;
+      top: 50%;
+      right: 10px;
+      transform: translateY(-50%);
+      cursor: pointer;
+      font-size: 1rem;
+      color: #ccc;
+    }
+
+    button {
+      padding: 10px;
+      background-color: #28a745;
+      border: none;
+      border-radius: 6px;
+      color: white;
+      font-weight: bold;
+      font-size: 1rem;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background-color: #218838;
+    }
+
+    .login-link {
+      text-align: center;
+      margin-top: 15px;
+      font-size: 0.9rem;
+    }
+
+    .login-link a {
+      color: #00c6ff;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .login-link a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      margin-top: 25px;
+      font-size: 0.85rem;
+      color: #ddd;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <form id="signUpForm">
+      <h2>Create Account</h2>
+
+      <label for="fullname">Full Name</label>
+      <input type="text" id="fullname" required placeholder="Rajesh Kumar Sharma" />
+
+      <label for="email">Email</label>
+      <input type="email" id="email" required placeholder="example@mail.com" />
+
+      <label for="mobile">Mobile Number</label>
+      <input type="tel" id="mobile" required placeholder="9876543210" pattern="[0-9]{10}" />
+
+      <label for="dob">Date of Birth</label>
+      <input type="date" id="dob" required />
+
+      <label for="password">Password</label>
+      <div class="password-wrapper">
+        <input type="password" id="password" required placeholder="Create a password" />
+        <span class="toggle-password" onclick="togglePassword('password', this)">Show password</span>
+      </div>
+
+      <label for="confirmPassword">Confirm Password</label>
+      <div class="password-wrapper">
+        <input type="password" id="confirmPassword" required placeholder="Re-enter password" />
+        <span class="toggle-password" onclick="togglePassword('confirmPassword', this)">Show password</span>
+      </div>
+
+      <button type="submit">Sign Up</button>
+
+      <div class="login-link">
+        Already have an account? <a href="login.html">Login here</a>
+      </div>
+    </form>
+  </div>
+
+  <footer>
+    © 2025 QuickBook. All rights reserved.
+  </footer>
+
+  <script>
+    function togglePassword(id, icon) {
+      const input = document.getElementById(id);
+      const isHidden = input.type === 'password';
+      input.type = isHidden ? 'text' : 'password';
+      icon.textContent = isHidden ? 'Hide password' : 'Show password';
+    }
+
+    document.getElementById('signUpForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById('fullname').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const mobile = document.getElementById('mobile').value.trim();
+      const dob = document.getElementById('dob').value;
+      const password = document.getElementById('password').value;
+      const confirmPassword = document.getElementById('confirmPassword').value;
+
+      if (!name || !email || !mobile || !dob || !password || !confirmPassword) {
+        alert('Please fill out all fields.');
+        return;
+      }
+
+      if (!/^[^ ]+@[^ ]+\.[a-z]{2,3}$/.test(email)) {
+        alert('Please enter a valid email.');
+        return;
+      }
+
+      if (!/^[0-9]{10}$/.test(mobile)) {
+        alert('Please enter a valid 10-digit mobile number.');
+        return;
+      }
+
+      if (password !== confirmPassword) {
+        alert('Passwords do not match.');
+        return;
+      }
+
+      alert(`Account created successfully for ${name}!\nDOB: ${dob}, Mobile: ${mobile}`);
+      // Optionally send data to a server here
+    });
+  </script>
+</body>
+</html>
